@@ -1,9 +1,16 @@
-SkyVeda v1.1 (preview build) - 13 Dec 2026
+SkyVeda v1.1.1 (preview build) - 13 Dec 2026
 Ancient wisdom. Instant clarity.
 
 HOW TO INSTALL
-Android phone (64-bit, Android 8+). Open SkyVeda-v1.1.apk, allow "Install unknown apps" when asked, then open SkyVeda.
-It installs over v1.0 and keeps your data. To start fresh: Profile > Sign out & start over.
+Android phone (64-bit, Android 8+). Open SkyVeda-v1.1.1.apk, allow "Install unknown apps" when asked, then open SkyVeda.
+It installs over earlier versions and keeps your data. To start fresh: Profile > Sign out & start over.
+
+WHAT'S NEW IN v1.1.1
+- Experts, Puja and Shop scroll as one page (no stuck header cutting the list).
+- Chat/Call and Temple Pujas/Chadhava toggles stay rounded after you tap them.
+- Book puja / Offer now button always visible on puja cards.
+- Home greeting is simply "Namaste, <name>".
+- Reinstalling now always starts fresh (Android auto-backup turned off).
 
 WHAT WAS FIXED IN v1.1
 - Sign-up: the keyboard no longer hides the Continue / Reveal button. City search shows no duplicates and closes the keyboard when you pick.

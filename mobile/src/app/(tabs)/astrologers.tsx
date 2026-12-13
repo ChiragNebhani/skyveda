@@ -39,46 +39,45 @@ export default function Experts() {
   }, [filter, q, sort, mode]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top + 8 }}>
-      <View style={{ paddingHorizontal: 20, gap: 14 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <View style={{ flex: 1 }}>
-            <T v="h2">Talk to an expert</T>
-            <T v="small">{EXPERTS.filter((e) => e.online).length * 47} astrologers online · avg. reply in 30s</T>
-          </View>
-          <PressScale onPress={() => router.push('/wallet')} scaleTo={0.94}>
-            <View style={styles.wallet}><Wallet size={17} color={C.primary} weight="fill" /><T v="label">{inr(wallet)}</T></View>
-          </PressScale>
-        </View>
-
-        <View style={styles.seg}>
-          {(['chat', 'call'] as const).map((m) => (
-            <PressScale key={m} onPress={() => setMode(m)} style={{ flex: 1 }} scaleTo={0.97}>
-              <View style={[styles.segItem, mode === m && styles.segOn]}>
-                {m === 'chat' ? <ChatCircleDots size={18} color={mode === m ? C.primary : C.muted} weight={mode === m ? 'fill' : 'regular'} /> : <Phone size={18} color={mode === m ? C.primary : C.muted} weight={mode === m ? 'fill' : 'regular'} />}
-                <T v="label" color={mode === m ? C.ink : C.muted}>{m === 'chat' ? 'Chat' : 'Call'}</T>
-              </View>
-            </PressScale>
-          ))}
-        </View>
-
-        <View style={styles.search}>
-          <MagnifyingGlass size={18} color={C.muted} />
-          <TextInput maxFontSizeMultiplier={FS} value={q} onChangeText={setQ} placeholder="Search by name, skill or language" placeholderTextColor={C.faint} style={styles.input} />
-        </View>
-      </View>
-
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0, marginTop: 12 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
-        {EXPERT_FILTERS.map((f) => <Chip key={f} label={f} active={filter === f} onPress={() => setFilter(f)} />)}
-      </ScrollView>
-
+    <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top }}>
       <FlatList
         data={list}
         keyExtractor={(e) => e.id}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 100, gap: 12 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: insets.bottom + 100, gap: 12 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={{ gap: 12 }}>
+            <View style={{ gap: 14 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <T v="h2">Talk to an expert</T>
+                  <T v="small">{EXPERTS.filter((e) => e.online).length * 47} astrologers online · avg. reply in 30s</T>
+                </View>
+                <PressScale onPress={() => router.push('/wallet')} scaleTo={0.94}>
+                  <View style={styles.wallet}><Wallet size={17} color={C.primary} weight="fill" /><T v="label">{inr(wallet)}</T></View>
+                </PressScale>
+              </View>
+
+              <View style={styles.seg}>
+                {(['chat', 'call'] as const).map((m) => (
+                  <PressScale key={m} onPress={() => setMode(m)} style={{ flex: 1 }} scaleTo={0.97}>
+                    <View style={[styles.segItem, mode === m && styles.segOn]}>
+                      {m === 'chat' ? <ChatCircleDots size={18} color={mode === m ? C.primary : C.muted} weight={mode === m ? 'fill' : 'regular'} /> : <Phone size={18} color={mode === m ? C.primary : C.muted} weight={mode === m ? 'fill' : 'regular'} />}
+                      <T v="label" color={mode === m ? C.ink : C.muted}>{m === 'chat' ? 'Chat' : 'Call'}</T>
+                    </View>
+                  </PressScale>
+                ))}
+              </View>
+
+              <View style={styles.search}>
+                <MagnifyingGlass size={18} color={C.muted} />
+                <TextInput maxFontSizeMultiplier={FS} value={q} onChangeText={setQ} placeholder="Search by name, skill or language" placeholderTextColor={C.faint} style={styles.input} />
+              </View>
+            </View>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+              {EXPERT_FILTERS.map((f) => <Chip key={f} label={f} active={filter === f} onPress={() => setFilter(f)} />)}
+            </ScrollView>
             {!usedFree ? (
               <View style={styles.free}>
                 <Gift size={22} color={C.primary} weight="duotone" />
@@ -89,7 +88,7 @@ export default function Experts() {
               </View>
             ) : null}
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <T v="caption">{list.length} experts</T>
+              <T v="caption">{list.length} {list.length === 1 ? 'expert' : 'experts'}</T>
               <PressScale onPress={() => setSort((s) => (s + 1) % SORTS.length)} scaleTo={0.95}>
                 <T v="label" color={C.primary}>Sort: {SORTS[sort]}</T>
               </PressScale>
@@ -151,8 +150,10 @@ function ExpertRow({ e, mode, index, free }: { e: Expert; mode: 'chat' | 'call';
 
 const styles = StyleSheet.create({
   wallet: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 38, borderRadius: R.pill, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
-  seg: { flexDirection: 'row', padding: 4, borderRadius: R.pill, backgroundColor: C.surfaceAlt },
-  segItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, height: 40, borderRadius: R.pill },
+  seg: { flexDirection: 'row', padding: 4, height: 48, borderRadius: 24, backgroundColor: C.surfaceAlt, overflow: 'hidden' },
+  // Every option always has a background and border (only colours change): on Android, adding a background
+  // to a rounded view after a tap drew it with square corners.
+  segItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, height: 40, borderRadius: 20, borderWidth: 1, borderColor: C.surfaceAlt, backgroundColor: C.surfaceAlt },
   segOn: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 46, paddingHorizontal: 14, borderRadius: R.pill, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
   input: { flex: 1, fontFamily: F.sans, fontSize: 14.5, color: C.ink, paddingVertical: 0 },

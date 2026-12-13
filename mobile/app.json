@@ -2,7 +2,7 @@
   "expo": {
     "name": "SkyVeda",
     "slug": "kpx-core",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "skyveda",
@@ -14,7 +14,8 @@
     },
     "android": {
       "package": "com.kpx.core",
-      "versionCode": 3,
+      "versionCode": 4,
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#15113A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

@@ -20,7 +20,6 @@ import { useApp } from '@/lib/store';
 import { useChart } from '@/lib/veda';
 import { C, F, GRADIENTS, R, shadow } from '@/theme';
 
-const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
 const fmtDay = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
 export default function Home() {
@@ -53,8 +52,7 @@ export default function Home() {
             <Avatar name={profile?.name ?? 'You'} size={42} index={0} />
           </PressScale>
           <View style={{ flex: 1 }}>
-            <T v="caption" numberOfLines={1}>{greet()} · Namaste</T>
-            <T v="h3" numberOfLines={1}>{profile?.name.split(' ')[0] ?? 'friend'}</T>
+            <T v="h3" numberOfLines={1}>Namaste, {profile?.name.split(' ')[0] ?? 'friend'}</T>
           </View>
           <PressScale onPress={() => router.push('/wallet')} scaleTo={0.94}>
             <View style={styles.wallet}>

@@ -26,26 +26,7 @@ export default function Store() {
   }, [cat, q]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top + 8 }}>
-      <View style={{ paddingHorizontal: 20, gap: 12 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <View style={{ flex: 1 }}>
-            <T v="h2">SkyVeda Store</T>
-            <T v="small">Authentic, energised, delivered across India & 40 countries</T>
-          </View>
-          <PressScale onPress={() => router.push('/cart')} scaleTo={0.9}>
-            <View style={styles.iconBtn}>
-              <ShoppingBag size={21} color={C.ink} />
-              {cartCount ? <View style={styles.dotBadge}><T v="caption" color={C.white} style={{ fontSize: 10, lineHeight: 13, fontFamily: F.sansBold }}>{cartCount}</T></View> : null}
-            </View>
-          </PressScale>
-        </View>
-        <View style={styles.search}>
-          <MagnifyingGlass size={18} color={C.muted} />
-          <TextInput maxFontSizeMultiplier={FS} value={q} onChangeText={setQ} placeholder="Search rudraksha, pyrite, Shani…" placeholderTextColor={C.faint} style={styles.input} />
-        </View>
-      </View>
-
+    <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: insets.top }}>
       <FlatList
         data={list}
         key={cat}
@@ -54,18 +35,37 @@ export default function Store() {
         columnWrapperStyle={{ gap: 12, paddingHorizontal: 20 }}
         contentContainerStyle={{ gap: 12, paddingBottom: insets.bottom + 100 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
-          <View style={{ gap: 14, paddingTop: 14 }}>
+          <View style={{ gap: 14, paddingTop: 8 }}>
+            <View style={{ paddingHorizontal: 20, gap: 12 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <T v="h2">SkyVeda Store</T>
+                  <T v="small">Authentic, energised, delivered across India & 40 countries</T>
+                </View>
+                <PressScale onPress={() => router.push('/cart')} scaleTo={0.9}>
+                  <View style={styles.iconBtn}>
+                    <ShoppingBag size={21} color={C.ink} />
+                    {cartCount ? <View style={styles.dotBadge}><T v="caption" color={C.white} style={{ fontSize: 10, lineHeight: 13, fontFamily: F.sansBold }}>{cartCount}</T></View> : null}
+                  </View>
+                </PressScale>
+              </View>
+              <View style={styles.search}>
+                <MagnifyingGlass size={18} color={C.muted} />
+                <TextInput maxFontSizeMultiplier={FS} value={q} onChangeText={setQ} placeholder="Search rudraksha, pyrite, Shani…" placeholderTextColor={C.faint} style={styles.input} />
+              </View>
+            </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 14 }}>
               {[{ id: 'all' as const, label: 'All', img: PRODUCTS[0].img }, ...CATEGORIES].map((c) => {
                 const on = cat === c.id;
                 return (
-                  <PressScale key={c.id} onPress={() => setCat(c.id)} scaleTo={0.93} style={{ alignItems: 'center', gap: 6, width: 72 }}>
-                    <View style={[styles.catRing, on && { borderColor: C.primary }]}>
-                      {c.id === 'all' ? <View style={[styles.catImg, { backgroundColor: C.primarySoft, alignItems: 'center', justifyContent: 'center' }]}><T v="label" color={C.primary}>All</T></View> : <Img source={c.img} style={styles.catImg} />}
-                    </View>
-                    <T v="caption" color={on ? C.primary : C.ink} numberOfLines={1} style={[{ fontSize: 11.5 }, on ? { fontFamily: F.sansSemi } : null]}>{c.label}</T>
-                  </PressScale>
+                <PressScale key={c.id} onPress={() => setCat(c.id)} scaleTo={0.93} style={{ alignItems: 'center', gap: 6, width: 72 }}>
+                  <View style={[styles.catRing, on && { borderColor: C.primary }]}>
+                    {c.id === 'all' ? <View style={[styles.catImg, { backgroundColor: C.primarySoft, alignItems: 'center', justifyContent: 'center' }]}><T v="label" color={C.primary}>All</T></View> : <Img source={c.img} style={styles.catImg} />}
+                  </View>
+                  <T v="caption" color={on ? C.primary : C.ink} numberOfLines={1} style={[{ fontSize: 11.5 }, on ? { fontFamily: F.sansSemi } : null]}>{c.label}</T>
+                </PressScale>
                 );
               })}
             </ScrollView>
@@ -77,7 +77,7 @@ export default function Store() {
                 </View>
               ))}
             </View>
-            <T v="caption" style={{ paddingHorizontal: 20 }}>{list.length} products</T>
+            <T v="caption" style={{ paddingHorizontal: 20 }}>{list.length} {list.length === 1 ? 'product' : 'products'}</T>
           </View>
         }
         renderItem={({ item }) => <ProductCard p={item} w={colW} />}

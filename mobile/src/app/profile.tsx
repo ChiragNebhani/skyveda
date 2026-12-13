@@ -129,7 +129,7 @@ export default function Profile() {
       </Card>
       <View style={{ alignItems: 'center', marginTop: 28, gap: 6 }}>
         <Logo size={28} tagline />
-        <T v="caption">Version 1.1 (preview) · Made in India for the world</T>
+        <T v="caption">Version 1.1.1 (preview) · Made in India for the world</T>
       </View>
     </Screen>
   );
