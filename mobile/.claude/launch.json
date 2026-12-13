@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "skyveda-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /Users/deepakvyas/Desktop/kpx-core/mobile && BROWSER=none CI=1 npx expo start --web --port 8081"],
+      "port": 8081
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+SkyVeda v1.1 (preview build) - 13 Dec 2026
+Ancient wisdom. Instant clarity.
+
+HOW TO INSTALL
+Android phone (64-bit, Android 8+). Open SkyVeda-v1.1.apk, allow "Install unknown apps" when asked, then open SkyVeda.
+It installs over v1.0 and keeps your data. To start fresh: Profile > Sign out & start over.
+
+WHAT WAS FIXED IN v1.1
+- Sign-up: the keyboard no longer hides the Continue / Reveal button. City search shows no duplicates and closes the keyboard when you pick.
+- Nothing scrolls under the phone's clock and battery icons any more.
+- AI replies: Veda and expert chats were slow (up to a minute) and could stop mid-sentence. Now a full answer arrives in about 5-7 seconds. If Google's AI is busy, the app moves to a backup model automatically.
+- Veda answers in the language you write in (English question = English answer; Hinglish = Hinglish; Hindi = Hindi).
+- Kundli: Planets table rebuilt (no broken words or overlapping columns). Chart fits small phones; lines no longer poke out of the corners.
+- Expert cards: badges no longer cover photos or buttons. Product cards: prices stay on one line.
+- Filter chips (Experts, Puja, Kundli) were cut in half; fixed. Shop labels no longer cut off.
+- Android back button goes to the previous step (checkout, puja form, new kundli, match result) and properly ends a live chat or call.
+- Daily horoscope opens on your own sign. Softer moon in Panchang.
+- Small fixes: "1 items", raw dates, "Rs 0 charged" now says "free session", Done buttons clear of the gesture bar, the coupon box closes the keyboard.
+- Works on small phones and with large phone font sizes (text grows up to 120% without breaking layouts).
+
+HOW IT WAS TESTED
+Every screen was tested on an Android 16 phone emulator: onboarding, home, experts, chat (paid and free), call, Veda chat, puja booking, shop, cart, checkout, kundli, matching, horoscope, panchang, wallet recharge, journal, profile, help, search. Repeated on a small screen (360 dp) with large text.
+Not tested on a real phone in this round; please install on yours and tell me anything that looks off.
+
+YOUR DATA (Supabase test database)
+- Every install gets its own private account automatically (no login screen yet).
+- Saved: sign-up profile, family kundlis, orders and puja bookings, wallet transactions, chat/call sessions, journal predictions, and (new in v1.1) every chat message with Veda and experts.
+- Each account can only see its own data (checked with two test accounts).
+- Not yet: phone-number login. Uninstalling and reinstalling starts a new account. Ticking a journal prediction as "came true" is not saved to the server yet.
+
+WHAT YOU CAN DO
+1. Veda AI chat - an astrologer that reads your real birth chart. Hindi, English, Hinglish.
+2. Veda AI call - talk to Veda by voice. First 5 minutes free, then Rs 5/min.
+3. Experts - 26 astrologers with ratings, accuracy, languages and prices. Chat or call. First 5 minutes free.
+4. Shop - 55 products in 8 categories. Cart, coupon SKY10, UPI/card/wallet/COD, order tracking.
+5. Puja & Chadhava - 12 temple pujas + 6 offerings. Next date + tithi, packages, name & gotra, booking.
+6. Kundli - free chart, planets, dasha; save kundlis for the whole family.
+7. Kundli Matching - 36 gunas, doshas, pick from saved family kundlis.
+8. Daily horoscope, Panchang, Wallet, Orders, Prediction Journal, Search, Help & FAQ.
+
+OUR USP (vs AstroTalk)
+1. Veda: AI astrologer you can chat with or CALL, from Rs 5/min (humans charge Rs 30-100/min).
+2. Accuracy you can see: users mark predictions true/false; each expert shows a real accuracy score.
+3. Honest pricing: price shown before you start, first 5 min free, refund on a bad session, no fear-selling.
+4. One app for advice + remedies + temple pujas, for the whole family.
+
+DEMO NOTES (be honest when you show it)
+- Expert photos are licensed stock photos and profiles are sample data. Replace with real onboarded astrologers before launch.
+- Expert chats and calls are AI-simulated in this build (the app says so).
+- No real money moves. Payments, wallet recharge and orders are demo flows.
+- Veda voice call needs Google speech services (present on almost every Android phone). Speak after the green ring appears; tap Talk to interrupt.
+
+IPHONE (on hold, as agreed)
+- Installing our own app on other people's iPhones needs the Apple Developer Program (USD 99/year) + TestFlight.
+- Free option for iPhone reviewers: a private web link they open in Safari and "Add to Home Screen". Most features work; the voice call is limited in Safari. About an hour of work, using a free hosting account in your name.
+
+NEXT
+Phone-number login, payments (Razorpay), onboard real astrologers + astrologer app, admin panel, production database, Play Store listing.
